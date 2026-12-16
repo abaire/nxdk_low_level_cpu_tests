@@ -14,6 +14,7 @@
 #include <sstream>
 
 #include "nv2astate.h"
+#include "pushbuffer.h"
 #include "test_log.h"
 #include "test_util.h"
 
@@ -190,6 +191,7 @@ int TestRunner::Run() {
     Sleep(2000);
     return 1;
   }
+  PBKitPlusPlus::Pushbuffer::Initialize();
 
   debugPrint("Initializing SDL Game Controller...\n");
   if (SDL_Init(SDL_INIT_GAMECONTROLLER)) {
