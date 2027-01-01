@@ -223,6 +223,39 @@ set_source_files_properties(
 )
 
 
+# flags_test
+create_test_xiso(
+        flags_test
+        "Flags test"
+        flags_main.cpp
+        test_suite.h
+        flags_tests/flags_test_common.cpp
+        flags_tests/flags_test_common.h
+        flags_tests/test_flags_bcd.cpp
+        flags_tests/test_flags_bcd.h
+        flags_tests/test_flags_bit_ops.cpp
+        flags_tests/test_flags_bit_ops.h
+        flags_tests/test_flags_logic.cpp
+        flags_tests/test_flags_logic.h
+        flags_tests/test_flags_mul_div.cpp
+        flags_tests/test_flags_mul_div.h
+        flags_tests/test_flags_shift_rotate.cpp
+        flags_tests/test_flags_shift_rotate.h
+)
+
+# Flags test modules use Intel-syntax inline assembly.
+set_source_files_properties(
+        flags_tests/test_flags_bcd.cpp
+        flags_tests/test_flags_bit_ops.cpp
+        flags_tests/test_flags_logic.cpp
+        flags_tests/test_flags_mul_div.cpp
+        flags_tests/test_flags_shift_rotate.cpp
+        PROPERTIES
+        COMPILE_OPTIONS
+        -masm=intel
+)
+
+
 # testfloat_test
 create_test_xiso(
         testfloat_test

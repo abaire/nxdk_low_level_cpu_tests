@@ -12,6 +12,26 @@ compared to a 1.0 Microsoft Xbox.***
 way guaranteed to match documented requirements, it tests demonstrated behavior
 on one specific piece of hardware.***
 
+* flags_test - records the EFLAGS status flags (and, where the manual says so,
+  the results) that the CPU produces for integer instructions whose outputs the
+  Intel manuals list as "undefined". It is a measurement suite: each case is
+  logged as an `info` event with no expected value, for collecting the
+  hardware's behavior. Every case runs twice, from the six status flags (CF,
+  PF, AF, ZF, SF, OF) all clear and all set, and logs the operands, the result
+  (`r_clr`/`r_set`) and the output flags masked to the status flags
+  (`f_clr`/`f_set`):
+  - `mul`, one-, two- and three-operand `imul` (8/16/32-bit where the form
+    exists) over edge and fixed-seed pseudo-random operands.
+  - `div` and `idiv` (8/16/32-bit), non-faulting dividend/divisor pairs only.
+  - `and`, `or`, `xor`, `test` (AF).
+  - `shl`/`sal`, `shr`, `sar`, `rol`, `ror`, `rcl`, `rcr` (8/16/32-bit) and
+    `shld`, `shrd` (16/32-bit) by CL with every count 0-31 plus 32, 33, 63 and
+    255.
+  - `bsf`, `bsr`, including a zero source from two different prior destination
+    values (the destination is logged).
+  - `bt`, `bts`, `btr`, `btc` with register and memory destinations.
+  - `aaa`, `aas`, `daa`, `das`, `aam` and `aad` (immediates 10, 16, 255).
+  - `bswap` with a 16-bit operand (0x66 prefix; the result is logged).
 * fpu_test - tests basic single- and double-precision FPU arithmetic, plus an
   x87 `fld`/`fstp` precision-control regression test (verifies that 64-bit
   `fld qword` / `fstp qword` copies are unaffected by the FPU control word's
